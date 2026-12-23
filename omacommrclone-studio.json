@@ -1,0 +1,82 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Same commander composition as Commander FTP v11 (top menu, most actions in right-click menu, log window, two file panes, bottom long transfer window) in pastel caramel; remote side is an rclone remote instead of FTP/SSH. Total Commander-style two panes (active pane highlighted, Tab switch, Insert select, Ctrl+U swap, F5 copy/F6 move/F7 mkdir/F8 delete/F2 refresh), separate from OMA-SCP explorer style and Commander FTP. Remote picker from rclone listremotes + 3 site tabs + bookmark window, skip-done-files resume, parallel 1-16 default 4, transfer queue joining one whole-batch total, bottom transfer window with ONE overall percent plus per-file progress rows and total/transferred/remaining size+count, completion stays until closed. Pastel caramel cloud + two-pane arrows icon (no face-like elements), caramel theme default, 10 themes, English default/Korean saved, name in title bar only, File/Edit/Tools/Help menu, version in footer.",
+      "features": [
+        "One-click first setup: Find remotes & add bookmarks registers every rclone remote as a bookmark at once (duplicates skipped, first remote filled in, nothing auto-connects)",
+        "Compare folders: local pane vs remote pane recursively by relative path + size + modified time (2 s window); same / only-local / only-remote / different summary + lists",
+        "Upload only different: only-local + different files with relative paths kept, whole+per-file progress, cancel; only-remote files never deleted",
+        "rclone remote connect: listremotes picker or typed name, Connect/Test buttons only, nothing automatic; credentials stay in rclone.conf",
+        "3 site tabs - up to 3 remotes open at once, each tab independent remote/folder/listing/history",
+        "Bookmarks: remote+folder save, separate bookmark window with search, import all rclone remotes as bookmarks (preview+confirm)",
+        "Upload/download files+folders (copyto/copy), F5/F6/F7/F8, double-click open/transfer, Ctrl/Shift multi-select both panes",
+        "Whole-transfer percent + per-file progress rows from rclone --progress stats read incrementally on \\r and \\n (live bytes + completed file count)",
+        "Real total/transferred/remaining size+count (folders expanded via rclone size)",
+        "Parallel 1-16 items (default 4, each rclone --transfers 4), skip-done-files resume, cancel terminates rclone process groups (TERM then KILL)",
+        "Sort by size/name/modified both panes, size column B/KB/MB/GB unit",
+        "Back/forward/up/home icons + mouse back/forward buttons + Alt+arrows, right-click menu",
+        "Delete/overwrite preview+confirm; local trash, remote purge/deletefile with no-trash warning",
+        "Pastel caramel icon/theme, 10 themes, EN default/KO saved",
+        "v2 path normalization + missing-folder guidance, no repeated listing"
+      ],
+      "github": "",
+      "id": "omacommrclone",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v6",
+      "links": [],
+      "memo": "Bufflo 2026-12-23: same structure as Commander FTP, make Commander Rclone. Xubuntu 24.04 KDE X11 first, Arch KVM next. Needs rclone installed and a remote made with rclone config.",
+      "name": "OMA-CommanderRclone",
+      "site": "",
+      "versions": [
+        {
+          "blocked": true,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: Commander FTP v11 structure with rclone remote backend (listremotes/lsjson/size/copy/copyto/purge), 3 tabs, bookmarks + remote import, whole+per-file progress, parallel max 16, pastel caramel cloud icon, studio json.",
+          "status": "이전",
+          "version": "v1"
+        },
+        {
+          "blocked": true,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "v2: fix lsjson directory not found / download/download double-join (double-click opens once), path normalization (remote: prefix, ~/, ./, //, ..), missing-folder guidance without retry, repeated listing coalesced.",
+          "status": "이전",
+          "version": "v2"
+        },
+        {
+          "blocked": true,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "v3: fix upload/download cancel not stopping rclone. Cancel command now takes managed Arc<RemoteJobs> state (v2 State<RemoteJobs> mismatch could fail before signalling, frontend swallowed error); each rclone child in own process group, SIGTERM group immediately + SIGKILL after 1.5s if still registered, queued batch dropped, rows show Cancelled, cancel errors surfaced.",
+          "status": "이전",
+          "version": "v3"
+        },
+        {
+          "blocked": true,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "v4: fix transfer percent/count stuck at 0. Backend read stderr with read_until(b'\\r') but piped rclone ends --stats lines with \\n only, so no progress event arrived until exit. Both streams now split incrementally on \\r and \\n; parser tolerates log prefixes/JSON-log/ANSI/thousands separators; completion reconciles to pre-measured item bytes/count.",
+          "status": "이전",
+          "version": "v4"
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "v5: one-click remote find + bookmark registration (connbar button, no confirm detour, first-run hint, first remote filled in without auto-connect); folder compare (recursive lsjson vs local walk, path+size+mtime 2s, hidden included, empty folders not compared, symlinks skipped+counted) with summary/lists; upload only different (only-local+different, relative paths kept, only-remote never deleted).",
+          "status": "최신",
+          "version": "v5"
+        },
+        {
+          "version": "v6",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-CommanderRclone (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omacommrclone"
+    }
+  ]
+}
