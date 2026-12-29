@@ -1,0 +1,9 @@
+[package]
+name = "omacommrclone-core"
+version = "0.6.0"
+edition = "2021"
+description = "OMA-CommanderRclone core logic (rclone listing/progress parse, remote paths, local listing)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
